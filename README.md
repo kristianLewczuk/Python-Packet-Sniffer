@@ -88,11 +88,13 @@ UNKNOWN
 
 ### Filter by host
 
+Filter traffic involving a specific source or destination IPv4 address:
+
 ```bash
 python sniffer.py --host 192.168.1.10
 ```
 
-This displays packets where the specified IP address is either the source or destination.
+The IP address above is an example and should be replaced with the host you want to monitor.
 
 ### Filter by port
 
