@@ -2,7 +2,7 @@
 
 A command-line network packet sniffer built in Python using Scapy.
 
-The tool captures live network traffic, extracts relevant information from IP packets, identifies transport protocols and common services, classifies traffic direction, logs captured packets to CSV, and generates a summary at the end of each capture.
+The tool captures live network traffic, extracts relevant information from IPv4 packets, identifies transport protocols and common services, classifies traffic direction, logs captured packets to CSV, and generates a summary at the end of each capture.
 
 The project was developed to strengthen my understanding of network traffic analysis, packet parsing, network protocols, and Python-based security tooling.
 
@@ -11,7 +11,7 @@ The project was developed to strengthen my understanding of network traffic anal
 - Live packet capture using Scapy
 - Automatic network interface and local IPv4 detection
 - IPv4 packet analysis
-- TCP, UDP and ICMP protocol identification
+- TCP, UDP, and ICMP protocol identification
 - DNS packet detection
 - Port-based identification of common services:
   - HTTP
@@ -32,7 +32,7 @@ The project was developed to strengthen my understanding of network traffic anal
 
 ## Requirements
 
-- Python 3.11+ (tested with Python 3.11.2)
+- Python 3 (tested with Python 3.11.2)
 - Scapy
 
 Install the required Python dependency with:
@@ -91,7 +91,7 @@ UNKNOWN
 Filter traffic involving a specific source or destination IPv4 address:
 
 ```bash
-python sniffer.py --host 192.168.1.10
+python sniffer.py --host 192.168.50.25
 ```
 
 The IP address above is an example and should be replaced with the host you want to monitor.
@@ -121,11 +121,13 @@ python sniffer.py --protocol TCP --service HTTPS --port 443 --count 200
 ## Example Output
 
 ```text
-[12:25:14][OUT][TCP][HTTPS] 192.168.1.7 -> 104.18.32.47 | 61085 -> 443
-[12:25:14][IN][TCP][HTTPS] 104.18.32.47 -> 192.168.1.7 | 443 -> 61085
-[12:25:15][OUT][UDP][DNS] 192.168.1.7 -> 192.168.1.1 | 61740 -> 53 | Query
-[12:25:15][IN][UDP][DNS] 192.168.1.1 -> 192.168.1.7 | 53 -> 61740 | Response
+[12:25:14][OUT][TCP][HTTPS] 192.168.50.25 -> 203.0.113.40 | 61085 -> 443
+[12:25:14][IN][TCP][HTTPS] 203.0.113.40 -> 192.168.50.25 | 443 -> 61085
+[12:25:15][OUT][UDP][DNS] 192.168.50.25 -> 192.168.50.1 | 61740 -> 53 | Query
+[12:25:15][IN][UDP][DNS] 192.168.50.1 -> 192.168.50.25 | 53 -> 61740 | Response
 ```
+
+All network addresses shown in the examples are illustrative and do not represent actual captured hosts.
 
 ## Capture Summary
 
@@ -152,10 +154,13 @@ Packets by direction:
 - IN: 44
 
 Top internal destinations:
-- 192.168.1.7: 44 packets
+- 192.168.50.25: 44 packets
+- 192.168.50.1: 3 packets
 
 Top external destinations:
-- 104.18.32.47: 20 packets
+- 203.0.113.40: 25 packets
+- 198.51.100.25: 18 packets
+- 203.0.113.75: 10 packets
 
 Top multicast/broadcast destinations:
 - None
@@ -172,8 +177,9 @@ timestamp, direction, protocol, service, src_ip, dst_ip, src_port, dst_port, inf
 Example:
 
 ```text
-12:25:14, OUT, TCP, HTTPS, 192.168.1.7, 104.18.32.47, 61085, 443, TCP
-12:25:15, OUT, UDP, DNS, 192.168.1.7, 192.168.1.1, 61740, 53, Query
+12:25:14, OUT, TCP, HTTPS, 192.168.50.25, 203.0.113.40, 61085, 443, TCP
+12:25:15, OUT, UDP, DNS, 192.168.50.25, 192.168.50.1, 61740, 53, Query
+12:25:15, IN, UDP, DNS, 192.168.50.1, 192.168.50.25, 53, 61740, Response
 ```
 
 A new output file is initialized when the program starts, preventing traffic from different capture sessions from being unintentionally mixed.
@@ -226,16 +232,16 @@ Current limitations include:
 
 Building this project helped me practice and understand:
 
-- packet capture and network traffic analysis
+- Packet capture and network traffic analysis
 - TCP/IP networking
 - TCP and UDP ports
 - DNS traffic
-- packet parsing with Scapy
-- incoming and outgoing traffic classification
-- command-line interface design with `argparse`
-- structured logging
-- network traffic statistics
-- modular Python code design
+- Packet parsing with Scapy
+- Incoming and outgoing traffic classification
+- Command-line interface design with `argparse`
+- Structured logging
+- Network traffic statistics
+- Modular Python code design
 
 ## Future Development
 
@@ -243,14 +249,14 @@ A natural next step for this project is moving from passive packet analysis to b
 
 Possible future work includes:
 
-- port scan detection
-- abnormal SYN activity detection
-- connection-rate monitoring
+- Port scan detection
+- Abnormal SYN activity detection
+- Connection-rate monitoring
 - ICMP flood detection
-- suspicious DNS activity detection
-- configurable detection rules
-- severity-based alerts
-- alert logging
+- Suspicious DNS activity detection
+- Configurable detection rules
+- Severity-based alerts
+- Alert logging
 
 These capabilities can form the basis of a separate lightweight Network Intrusion Detection System (NIDS) project.
 
